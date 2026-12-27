@@ -1,4 +1,5 @@
 {
-    "python.analysis.languageServerMode": "full",
-    "python.analysis.typeCheckingMode": "basic"
+  "python.analysis.languageServerMode": "full",
+  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.autoImportCompletions": true
 }
