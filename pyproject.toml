@@ -1,41 +1,50 @@
 [project]
 name = "flow-forge-be"
-version = "0.1.0"
+version = "0.2.0"
 description = "Add your description here"
 readme = "README.md"
+authors = [
+    { name = "Robby Azucena", email = "robby.azucena@gmail.com" }
+]
 requires-python = ">=3.14"
 dependencies = [
-    "alembic>=1.20.0",
+    "alembic>=1.20.1",
     "arrow>=1.4.0",
-    "chromadb>=1.5.9",
-    "cryptography>=50.0.1",
     "fastapi-user-limiter>=1.3.0",
     "fastapi-utils>=0.8.0",
-    "fastapi[standard]>=0.142.1",
-    "langchain>=1.4.3",
-    "langchain-chroma>=1.1.0",
-    "langchain-core>=1.6.7",
-    "langchain-mistralai>=1.1.6",
-    "langchain-text-splitters>=1.1.3",
-    "langchain-unstructured>=1.0.1",
-    "langgraph>=1.2.14",
-    "loguru>=0.7.3",
-    "passlib>=1.7.4",
-    "psycopg>=3.3.6",
-    "psycopg2-binary>=2.9.13",
-    "pwdlib[argon2]>=0.3.1",
+    "fastapi[standard]>=0.170.9",
+    "langchain>=1.7.1",
+    "langchain-chroma>=1.2.0",
+    "langchain-core>=1.9.8",
+    "langchain-mistralai>=1.2.1",
+    "langchain-text-splitters>=1.2.0",
+    "langchain-unstructured>=1.1.0",
+    "langgraph>=1.3.6",
+    "loguru>=0.8.0",
+    "passlib>=1.10.0",
+    "psycopg>=3.3.11",
+    "psycopg2>=2.9.13",
+    "pwdlib[argon2]>=0.4.2",
     "pyjwt>=2.15.1",
-    "pypdf>=6.19.0",
+    "pypdf>=7.4.2",
     "python-docx>=1.2.0",
-    "redis>=8.1.0",
+    "redis>=8.2.1",
     "sortedcontainers>=2.4.0",
-    "sqlmodel>=0.0.47",
+    "sqlmodel>=0.0.69",
     "typing-inspect>=0.9.0",
 ]
 
+[project.scripts]
+flow-forge-be = "flow_forge_be:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
 [dependency-groups]
 dev = [
-    "uvicorn[standard]>=0.54.0",
+    "pytest>=9.2.0",
+    "uvicorn[standard]>=0.58.0",
 ]
 
 [tool.uv]
