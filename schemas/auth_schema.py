@@ -1,20 +1,24 @@
-from pydantic import BaseModel, EmailStr, Field, SecretStr
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, SecretStr
 
 
 class UserLoginSchema(BaseModel):
-    email_address: EmailStr = Field("Enter email address")
-    password: SecretStr = Field(...)
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "email_address": "admin@example.com",
+                "password": "SecurePassword123",
+            }
+        }
+    )
 
-    class Config:
-        json_schema_extra = {"example": {"email_address": "admin", "password": ""}}
+    email_address: EmailStr = Field(description="Enter your email address.")
+
+    password: SecretStr = Field(description="Enter your password.")
 
 
 class RefreshTokenSchema(BaseModel):
-    refresh_token: str = Field("Enter refresh token")
+    model_config = ConfigDict(
+        json_schema_extra={"example": {"refresh_token": "your-refresh-token"}}
+    )
 
-    class Config:
-        json_schema_extra = {
-            "example": {
-                "refresh_token": "",
-            }
-        }
+    refresh_token: str = Field(description="Enter your refresh token.")

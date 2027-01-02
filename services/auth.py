@@ -16,11 +16,17 @@ from sqlalchemy.exc import SQLAlchemyError
 from config.database import db
 from constants.response_message import (
     FAILED_VALIDATE_CREDS,
+    INVALID_AUTH_CODE,
+    INVALID_AUTH_SCHEME,
     INVALID_CRED,
+    INVALID_TOKEN,
     USER_NOT_FOUND,
 )
 from models.user import User
 from utils.jwt_handler import decode_jwt
+from fastapi import HTTPException, Request
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from starlette.status import HTTP_403_FORBIDDEN
 
 password_hash = PasswordHash.recommended()
 
@@ -116,3 +122,35 @@ def get_current_user(token: str = Depends(oauth2_scheme)) -> User:
     except Exception as e:
         session.rollback()
         raise HTTPException(status_code=HTTP_400_BAD_REQUEST, detail=str(e))
+
+
+class JWTBearer(HTTPBearer):
+    def __init__(self, auto_error: bool = True) -> None:
+        super().__init__(auto_error=auto_error)
+
+    async def __call__(self, request: Request) -> HTTPAuthorizationCredentials | None:
+        logger.info("Check JWT Bearer")
+        credentials: HTTPAuthorizationCredentials | None = await super().__call__(
+            request
+        )
+
+        if credentials is None:
+            logger.error("Credential is None")
+            raise HTTPException(
+                status_code=HTTP_403_FORBIDDEN, detail=INVALID_AUTH_CODE
+            )
+
+        if credentials.scheme.lower() != "bearer":
+            logger.error(INVALID_AUTH_SCHEME)
+
+            raise HTTPException(
+                status_code=HTTP_403_FORBIDDEN, detail=INVALID_AUTH_SCHEME
+            )
+
+        payload = decode_jwt(credentials.credentials)
+
+        if payload is None:
+            raise HTTPException(status_code=403, detail=INVALID_TOKEN)
+
+        request.state.user = payload["sub"]
+        return credentials
