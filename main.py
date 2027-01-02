@@ -3,6 +3,7 @@ from fastapi.params import Depends
 
 from config.cors import setup_cors
 from config.database import db, settings
+from config.routes import register_routes
 
 app = FastAPI(
     title="FlowForge",
@@ -14,3 +15,4 @@ app = FastAPI(
 )
 
 setup_cors(app)
+register_routes(app)
