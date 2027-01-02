@@ -1,9 +1,10 @@
 from fastapi import FastAPI
 from fastapi.params import Depends
 
-from config.cors import setup_cors
+from config.cors import origin_blocker, setup_cors
 from config.database import db, settings
 from config.routes import register_routes
+from utils.session_handler import session_handler
 
 app = FastAPI(
     title="FlowForge",
@@ -16,3 +17,5 @@ app = FastAPI(
 
 setup_cors(app)
 register_routes(app)
+# session_handler(app) # NOTE - Disabled for public portfolio. It should have dedicated a redis server.
+origin_blocker(app)
